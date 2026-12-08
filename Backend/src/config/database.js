@@ -13,11 +13,28 @@ types.setTypeParser(1700, value => (value === null ? null : Number(value)));
 
 let defaultPool = null;
 
+function shouldUseSsl(connectionString) {
+    if (!connectionString) return false;
+    try {
+        const url = new URL(connectionString);
+        const host = (url.hostname || '').toLowerCase();
+        const sslMode = url.searchParams.get('sslmode');
+        if (sslMode === 'disable') return false;
+        if (host === 'localhost' || host === '127.0.0.1' || host === '::1') {
+            return sslMode === 'require' || sslMode === 'verify-ca' || sslMode === 'verify-full';
+        }
+        return true;
+    } catch {
+        return true;
+    }
+}
+
 // Creates a PostgreSQL connection pool.
 function createPool(options = {}) {
+    const connectionString = process.env.DATABASE_URL || undefined;
     const pool = new Pool({
-        connectionString: process.env.DATABASE_URL || undefined,
-        ssl: process.env.DATABASE_URL
+        connectionString,
+        ssl: shouldUseSsl(connectionString)
             ? { rejectUnauthorized: false }
             : undefined,
         max: Number(process.env.PGPOOL_MAX || 10),

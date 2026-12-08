@@ -16,7 +16,7 @@ const fs = require('node:fs');
 const { getPool, closePool } = require('../src/config/database');
 const { runMigrations } = require('../src/db/migrate');
 const { ingestParsedRepo } = require('../src/db/ingest');
-const { parseGitRepository } = require('../src/services/git-log');
+const { parseGitRepository } = require('../src/services/git_reader');
 
 function parseArgs(argv) {
   const positionals = [];

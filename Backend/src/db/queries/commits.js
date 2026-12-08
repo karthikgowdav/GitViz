@@ -51,7 +51,14 @@ class InvalidCursorError extends Error {
   }
 }
 
+function extractBranchHint(message) {
+  if (!message || typeof message !== 'string') return undefined;
+  const branchMatch = message.match(/Merge branch '([^']+)'/i) || message.match(/from \S+\/([^\s]+)/i);
+  return branchMatch ? branchMatch[1] : undefined;
+}
+
 function formatCommitRow(row) {
+  const branchHint = extractBranchHint(row.message);
   return {
     sha: row.sha,
     short_sha: shortSha(row.sha),
@@ -66,6 +73,7 @@ function formatCommitRow(row) {
     files_changed: row.files_changed || 0,
     additions: row.additions || 0,
     deletions: row.deletions || 0,
+    ...(branchHint ? { branch_hint: branchHint } : {}),
   };
 }
 

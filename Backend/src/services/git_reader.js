@@ -451,5 +451,8 @@ module.exports = {
     parseNumstatToken,
     GitLogStreamParser,
     streamGitHistory,
-    parseGitRepository
+    parseGitRepository,
+    getCommitDiff: require('./git_diff').getCommitDiff,
+    getFileDiff: require('./git_diff').getFileDiff,
+    enrichFileHistoryWithDiffs: require('./git_diff').enrichFileHistoryWithDiffs,
 };

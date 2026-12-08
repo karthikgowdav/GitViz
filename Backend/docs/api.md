@@ -116,9 +116,11 @@ Same commit fields plus:
     "deletions": 4,
     "is_binary": false
   }
-]
+],
+"diff": "diff --git a/src/api/client.ts b/src/api/client.ts\n..."
 ```
 
+`diff` is generated on demand via read-only `git show` (first-parent for merges).
 `404` when the SHA is not in this repo.
 
 ## Files
@@ -166,8 +168,7 @@ both are supported. Returns `200` with `entries: []` for an unknown path.
 - Rename lineage is followed backwards using `old_path`.
 - `history_complete: false` plus `break_after: "<message>"` on the oldest entry
   means Git likely lost a rename. Show the break; do not hide it.
-- `diff` is omitted by P2. P1's final route adds it; the UI already hides the
-  diff button when missing.
+- `diff` is generated on demand for each history entry using read-only `git show` with rename awareness (`-M`). When present, the UI renders the "Inspect diff" toggle.
 
 ## Metrics
 

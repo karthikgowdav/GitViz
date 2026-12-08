@@ -13,7 +13,7 @@
 
 const { getPool, closePool } = require('../src/config/database');
 const { runMigrations } = require('../src/db/migrate');
-const { parseGitRepository } = require('../src/services/git-log');
+const { parseGitRepository } = require('../src/services/git_reader');
 const { ingestParsedRepo } = require('../src/db/ingest');
 const { resolveRepo } = require('../src/db/queries/repos');
 const { listCommits, getFileHistory, listFiles } = require('../src/db/queries/commits');

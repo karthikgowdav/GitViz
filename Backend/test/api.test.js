@@ -135,6 +135,7 @@ describe('data API contract', () => {
     const detail = await fetch(`${baseUrl}/repos/${repoId}/commits/${sha}`).then((r) => r.json());
     assert.equal(detail.sha, sha);
     assert.ok(Array.isArray(detail.files));
+    assert.ok(detail.diff, 'Commit detail should include on-demand diff');
 
     const files = await fetch(`${baseUrl}/repos/${repoId}/files`).then((r) => r.json());
     assert.ok(files.some((entry) => entry.path === 'src/core/a.js'));
@@ -147,6 +148,7 @@ describe('data API contract', () => {
     assert.equal(history.entries.length, 3);
     assert.equal(history.history_complete, true);
     assert.ok(history.entries.some((entry) => entry.old_path === 'src/a.js'));
+    assert.ok(history.entries[0].diff, 'File history entry should include on-demand diff');
 
     // Unencoded path also works (regex fallback).
     const plain = await fetch(`${baseUrl}/repos/${repoId}/files/src/core/a.js/history`).then((r) => r.json());

@@ -67,7 +67,7 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
     // Wait for first import to finish completely
     await waitFor(
       () => {
-        expect(screen.getByText(/import finished/i)).toBeDefined();
+        expect(screen.getByRole('heading', { name: /import finished/i })).toBeDefined();
       },
       { timeout: 7000 }
     );
@@ -92,12 +92,12 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
       expect(screen.getByText('0%')).toBeDefined();
       expect(screen.getByText('Queued')).toBeDefined();
     });
-    expect(screen.queryByText(/import finished/i)).toBeNull();
+    expect(screen.queryByRole('heading', { name: /import finished/i })).toBeNull();
 
     // Then let it advance forward monotonically to 100%
     await waitFor(
       () => {
-        expect(screen.getByText(/import finished/i)).toBeDefined();
+        expect(screen.getByRole('heading', { name: /import finished/i })).toBeDefined();
       },
       { timeout: 8000 }
     );
@@ -176,7 +176,7 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
       // Wait for import to complete
       await waitFor(
         () => {
-          expect(screen.getByText(/import finished/i)).toBeDefined();
+          expect(screen.getByRole('heading', { name: /import finished/i })).toBeDefined();
         },
         { timeout: 7000 }
       );
@@ -226,7 +226,7 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByText(/import finished/i)).toBeDefined();
+        expect(screen.getByRole('heading', { name: /import finished/i })).toBeDefined();
       },
       { timeout: 7000 }
     );
@@ -262,7 +262,7 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
     });
 
     // Progress view is completely cleared
-    expect(screen.queryByText(/import finished/i)).toBeNull();
+    expect(screen.queryByRole('heading', { name: /import finished/i })).toBeNull();
     expect(screen.queryByRole('progressbar')).toBeNull();
   }, 15000);
 
@@ -294,7 +294,7 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByText(/import finished/i)).toBeDefined();
+        expect(screen.getByRole('heading', { name: /import finished/i })).toBeDefined();
       },
       { timeout: 7000 }
     );
@@ -410,7 +410,7 @@ describe('Load Flow Regressions (BUG 1, 2, 3, 4)', () => {
       expect(document.activeElement).toBe(input);
 
       // Ingestion has NOT started
-      expect(screen.queryByText(/import finished/i)).toBeNull();
+      expect(screen.queryByRole('heading', { name: /import finished/i })).toBeNull();
       expect(screen.queryByRole('progressbar')).toBeNull();
       expect(screen.getByRole('button', { name: /start import/i })).toBeDefined();
     });
